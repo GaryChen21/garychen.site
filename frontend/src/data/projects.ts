@@ -2,10 +2,12 @@
 import type { ComponentType } from "react";
 import {
   Figma,
+  Github,
   Gradio,
   HackerNews,
   Html5,
   Jupyter,
+  Node,
   Openai,
   Opencv,
   Python,
@@ -61,6 +63,34 @@ export type Project = {
 
 // Export array of projects data
 export const Projects: Array<Project> = [
+  {
+    title: "Unbloat",
+    category: "AI & Automation",
+    description:
+      "Unbloat is a lossless context firewall for AI coding agents that cuts cumulative input token replay by 67.7% to 90.4% with zero lost lines. It folds bulky logs, diffs, and tool output into a line-indexed digest while keeping every original UTF-8 byte in a local vault for verbatim retrieval, and prices the 5-minute prompt cache before recommending compaction. Built with zero required dependencies, it runs as an Agent Skill, MCP server, stdio proxy, HTTP proxy, and CLI across Claude Code, Cursor, Antigravity, Codex, and other MCP-capable agents.",
+    urlDirect: "https://github.com/GaryChen21/unbloat",
+    linkText: "View on GitHub",
+    srcImage: "./img/projects/unbloat.jpg",
+    tags: ["Context Firewall", "MCP Server", "Agent Skill", "Prompt Caching", "CLI"],
+    icons: [
+      {
+        SvgIcon: Python,
+        title: "Python",
+      },
+      {
+        SvgIcon: Node,
+        title: "Node.js",
+      },
+      {
+        SvgIcon: Openai,
+        title: "LLM / MCP",
+      },
+      {
+        SvgIcon: Github,
+        title: "GitHub",
+      },
+    ],
+  },
   {
     title: "Aphrydite AI",
     category: "AI & Automation",
