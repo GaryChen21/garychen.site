@@ -11,8 +11,11 @@ import {
   Openai,
   Opencv,
   Python,
+  ReactJS,
   Telegram,
   Threads,
+  Typescript,
+  Vercel,
   BusinessAnalysis,
   PencilRuler,
 } from "./icons";
@@ -38,6 +41,7 @@ export type ProjectCategory =
 // Ordered list of categories for filter controls
 export const ProjectCategories: Array<ProjectCategory> = [
   "AI & Automation",
+  "Web App",
   "Business System",
 ];
 
@@ -63,6 +67,38 @@ export type Project = {
 
 // Export array of projects data
 export const Projects: Array<Project> = [
+  {
+    title: "VIVASA",
+    category: "Web App",
+    description:
+      "VIVASA is a 2-player offline co-op psychological horror point-and-click web game built to run completely in the browser with zero backend required. One player explores Dipta, a sunlit room that feels subtly wrong underneath, while the other navigates Timira, the exact same room decayed into darkness, solving asymmetrical puzzles together through conversation. It features bilingual Indonesian and English support, hand-painted gouache and charcoal rooms across 5 chapters, tactile close-up props, and procedural Web Audio soundscapes.",
+    urlDirect: "https://vivasa.vercel.app",
+    linkText: "Play Live",
+    srcImage: "./img/projects/vivasa.jpg",
+    tags: ["Co-op Game", "Point & Click", "Psychological Horror", "React", "Web Audio"],
+    icons: [
+      {
+        SvgIcon: ReactJS,
+        title: "React",
+      },
+      {
+        SvgIcon: Typescript,
+        title: "TypeScript",
+      },
+      {
+        SvgIcon: Html5,
+        title: "HTML5",
+      },
+      {
+        SvgIcon: Vercel,
+        title: "Vercel",
+      },
+      {
+        SvgIcon: Github,
+        title: "GitHub",
+      },
+    ],
+  },
   {
     title: "Unbloat",
     category: "AI & Automation",
