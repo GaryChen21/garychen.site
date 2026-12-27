@@ -72,7 +72,7 @@ export const Projects: Array<Project> = [
     category: "Web App",
     description:
       "VIVASA is a 2-player offline co-op psychological horror point-and-click web game built to run completely in the browser with zero backend required. One player explores Dipta, a sunlit room that feels subtly wrong underneath, while the other navigates Timira, the exact same room decayed into darkness, solving asymmetrical puzzles together through conversation. It features bilingual Indonesian and English support, hand-painted gouache and charcoal rooms across 5 chapters, tactile close-up props, and procedural Web Audio soundscapes.",
-    urlDirect: "https://vivasa.vercel.app",
+    urlDirect: "https://vivasa.garychen.site",
     linkText: "Play Live",
     srcImage: "./img/projects/vivasa.jpg",
     tags: ["Co-op Game", "Point & Click", "Psychological Horror", "React", "Web Audio"],
