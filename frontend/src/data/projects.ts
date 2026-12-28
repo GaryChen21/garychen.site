@@ -3,15 +3,18 @@ import type { ComponentType } from "react";
 import {
   Figma,
   Github,
+  Google,
   Gradio,
   HackerNews,
   Html5,
   Jupyter,
+  NextJS,
   Node,
   Openai,
   Opencv,
   Python,
   ReactJS,
+  Tailwindcss,
   Telegram,
   Threads,
   Typescript,
@@ -67,6 +70,42 @@ export type Project = {
 
 // Export array of projects data
 export const Projects: Array<Project> = [
+  {
+    title: "Dead Internet Lab",
+    category: "AI & Automation",
+    description:
+      "Dead Internet Lab is an interactive 14-agent synthetic social network observatory that measures how deterministic feed-ranking algorithms (Chronological, Outrage Max, Echo Chamber, Bridge / Diversity, or custom live weights) shift opinion polarization, rumor spread, and cross-tribe engagement. Built with Next.js, TypeScript, and Zod schema guardrails, it separates deterministic ranking math from LLM agent actions and supports Bring Your Own Key (BYOK) Gemini runs alongside reproducible pre-computed replays and automated evaluation benchmarks.",
+    urlDirect: "https://deadinternet.garychen.site",
+    linkText: "Visit Live Lab",
+    srcImage: "./img/projects/dead-internet-lab.jpg",
+    tags: ["Multi-Agent Simulation", "Feed Algorithms", "Gemini API", "Next.js", "Observatory"],
+    icons: [
+      {
+        SvgIcon: NextJS,
+        title: "Next.js",
+      },
+      {
+        SvgIcon: ReactJS,
+        title: "React",
+      },
+      {
+        SvgIcon: Typescript,
+        title: "TypeScript",
+      },
+      {
+        SvgIcon: Tailwindcss,
+        title: "Tailwind CSS",
+      },
+      {
+        SvgIcon: Google,
+        title: "Gemini API",
+      },
+      {
+        SvgIcon: Vercel,
+        title: "Vercel",
+      },
+    ],
+  },
   {
     title: "VIVASA",
     category: "Web App",
