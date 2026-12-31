@@ -1,16 +1,19 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { TbSend, TbChevronDown, TbCheck } from "react-icons/tb";
-import Recaptcha from "./recapthcha";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface formProps {
-  setName: any;
-  setEmail: any;
-  setType: any;
-  setMessage: any;
-  setCaptcha: any;
-  handleSubmit: any;
-  errors: any;
+  setName: (val: string) => void;
+  setEmail: (val: string) => void;
+  setType: (val: string) => void;
+  setMessage: (val: string) => void;
+  setHoneypot: (val: string) => void;
+  handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  errors: {
+    tname: string;
+    temail: string;
+    tmessage: string;
+  };
 }
 
 const OPTIONS = [
@@ -99,7 +102,7 @@ export default function ContactForm({
   setEmail,
   setType,
   setMessage,
-  setCaptcha,
+  setHoneypot,
   handleSubmit,
   errors,
 }: formProps) {
@@ -108,10 +111,6 @@ export default function ContactForm({
   const handleTypeChange = (val: string) => {
     setSelectedType(val);
     setType(val);
-  };
-
-  const handleRecaptchaChange = (value: boolean) => {
-    setCaptcha(value);
   };
 
   const inputStyles =
@@ -213,35 +212,27 @@ export default function ContactForm({
           )}
         </motion.div>
 
-        {/* Captcha + Submit Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="flex flex-col gap-4"
-        >
-          <div className="overflow-hidden rounded-2xl w-fit">
-            <Recaptcha
-              sitekey={`${import.meta.env.VITE_RECAPTCHA_SITE_KEY}`}
-              onChange={handleRecaptchaChange}
-              onExpired={handleRecaptchaChange}
-            />
-          </div>
-          {errors.tcaptcha && (
-            <p className="text-sm text-red-500 font-medium">
-              {errors.tcaptcha}
-            </p>
-          )}
-        </motion.div>
+        {/* Silent anti-spam honeypot field */}
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="contact-website">Website</label>
+          <input
+            type="text"
+            id="contact-website"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
 
         <motion.button
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 }}
-          whileHover={{ scale: 1.02 }}
+          transition={{ delay: 0.3 }}
+          whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.98 }}
           type="submit"
-          className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-black dark:bg-white  px-8 py-4 text-white dark:text-black font-bold shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/30"
+          className="cursor-pointer group flex w-full items-center justify-center gap-3 rounded-2xl bg-black dark:bg-white px-8 py-4 text-white dark:text-black font-bold shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
         >
           <TbSend className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           Send Message

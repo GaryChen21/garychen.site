@@ -29,7 +29,6 @@ const initialErrors = {
   tname: "",
   temail: "",
   tmessage: "",
-  tcaptcha: "",
 };
 
 export default function ContactPage() {
@@ -37,40 +36,56 @@ export default function ContactPage() {
   const [email, setEmail] = useState("");
   const [type, setType] = useState("Landing Page");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState(initialErrors);
-  const [captcha, setCaptcha] = useState(false);
   const [status, setStatus] = useState("idle");
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const name_ = name == "" ? "Name required *" : "";
-    const email_ = email == "" ? "Email required *" : "";
-    const message_ = message == "" ? "Message required *" : "";
-    const captcha_ = !captcha ? "Captcha required *" : "";
+    if (honeypot.trim() !== "") {
+      setStatus("success");
+      return;
+    }
 
-    setErrors((prevErrors) => ({
-      ...prevErrors,
+    const name_ = name.trim() === "" ? "Name required *" : "";
+    const email_ = email.trim() === "" ? "Email required *" : "";
+    const message_ = message.trim() === "" ? "Message required *" : "";
+
+    setErrors({
       tname: name_,
       temail: email_,
       tmessage: message_,
-      tcaptcha: captcha_,
-    }));
+    });
 
-    if (name_ == "" && email_ == "" && message_ == "" && captcha) {
+    if (name_ === "" && email_ === "" && message_ === "") {
+      const apiBase = import.meta.env.VITE_API_BASE_URL;
+
+      if (!apiBase) {
+        const subject = encodeURIComponent(`[${type}] Inquiry from ${name.trim()}`);
+        const body = encodeURIComponent(
+          `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${type}\n\n${message.trim()}`
+        );
+        window.location.href = `${mailtoUrl(CONTACT_EMAIL)}?subject=${subject}&body=${body}`;
+        setStatus("success");
+        setName("");
+        setEmail("");
+        setMessage("");
+        return;
+      }
+
       setStatus("pending");
-      await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/v1/contact/send`,
-        {
+      try {
+        const res = await fetch(`${apiBase}/v1/contact/send`, {
           method: "POST",
           headers: {
             Accept: "application/json, text/plain, */*",
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ name, email, type, message }),
-        }
-      ).then((res: any) => {
-        if (res.status === 200) {
+        });
+
+        if (res.ok) {
           setStatus("success");
           setName("");
           setEmail("");
@@ -78,7 +93,9 @@ export default function ContactPage() {
         } else {
           setStatus("error");
         }
-      });
+      } catch {
+        setStatus("error");
+      }
     }
   };
 
@@ -153,7 +170,7 @@ export default function ContactPage() {
                       setEmail={setEmail}
                       setType={setType}
                       setMessage={setMessage}
-                      setCaptcha={setCaptcha}
+                      setHoneypot={setHoneypot}
                       handleSubmit={handleSubmit}
                       errors={errors}
                     />
