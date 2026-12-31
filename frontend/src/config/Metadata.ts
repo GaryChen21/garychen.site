@@ -202,7 +202,7 @@ export const PageMetadata: Record<PageKey, PageMeta> = {
     ],
     schemaType: "ProfilePage",
     answer:
-      `The official link hub for ${BRAND_NAME}, listing every verified profile: Instagram @${OWNER_ALIAS}, TikTok @${OWNER_ALIAS}, YouTube @${OWNER_ALIAS}, LinkedIn /in/${OWNER_ALIAS}, and GitHub /${OWNER_ALIAS}.`,
+      `The official link hub for ${BRAND_NAME}, listing every verified profile: Instagram @garych3n, TikTok @${OWNER_ALIAS}, YouTube @${OWNER_ALIAS}, LinkedIn /in/${OWNER_ALIAS}, and GitHub /${OWNER_ALIAS}.`,
   },
   talk: {
     path: "/talk",

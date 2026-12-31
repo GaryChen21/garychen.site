@@ -13,6 +13,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { TbAffiliate, TbLayoutCollage } from "react-icons/tb";
 import { Link as Link } from "react-router-dom";
 import { BRAND_NAME, OWNER_ALIAS, SOCIAL_LINKS, COMPANY } from "@/config/Identity";
+import InstagramConfig from "@/config/Instagram";
 
 // Define the type for social link items
 type SocialLinkType = {
@@ -56,14 +57,14 @@ const socialLinks: SocialLinkType[] = [
     ),
   },
   {
-    name: `Instagram • @${OWNER_ALIAS}`,
+    name: `Instagram • @${InstagramConfig.username}`,
     href: SocialLink.instagram,
     icon: (
       <SiInstagram className="h-6 w-6 transform transition-transform group-hover:scale-125 fill-[#E4405F]" />
     ),
   },
   {
-    name: `Threads • @${OWNER_ALIAS}`,
+    name: `Threads • @${InstagramConfig.username}`,
     href: SOCIAL_LINKS.threads,
     icon: (
       <SiThreads className="h-6 w-6 transform transition-transform group-hover:scale-125" />

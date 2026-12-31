@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useCallback, useContext } from "react";
 import { Link } from "react-router-dom";
-import { TbCode, TbSchool, TbArrowUpRight } from "react-icons/tb";
+import { TbCode, TbSchool } from "react-icons/tb";
 import { motion, useReducedMotion } from "framer-motion";
 import { ContainerContext } from "@/context/ContainerProvider";
 import garyProfile from "../../../../gary-profile.jpg";
@@ -8,37 +8,34 @@ import { OWNER_NAME } from "@/config/Identity";
 
 const FOCUS_AREAS = [
   {
-    label: "AI Tooling & Agents",
+    label: "Applied Artificial Intelligence",
     detail:
-      "Context firewalls, MCP servers, and multi-agent simulations built with strict schemas and measurable benchmarks.",
+      "Exploring LLMs, automation, and AI-driven workflows that turn complex problems into clear, usable software.",
   },
   {
     label: "Cloud Technology",
     detail:
-      "Computer Science specialization focused on cloud architecture, backend APIs, and resilient deployment pipelines.",
+      "Computer Science specialization centered on cloud architecture, backend APIs, and dependable deployment pipelines.",
   },
   {
-    label: "Interactive Web Systems",
+    label: "Hands-On Product Building",
     detail:
-      "Browser-first TypeScript applications and zero-backend co-op experiences designed for speed and clarity.",
+      "Going from rough concept to working browser or backend software through fast iteration and real-world testing.",
   },
 ] as const;
 
-const RECENT_BUILDS = [
+const PRINCIPLES = [
   {
-    name: "Dead Internet Lab",
-    role: "14-agent feed algorithm observatory",
-    href: "https://deadinternet.garychen.site",
+    label: "Curiosity First",
+    detail: "Continuously testing new AI models, developer tooling, and engineering patterns.",
   },
   {
-    name: "VIVASA",
-    role: "2-player co-op psychological horror game",
-    href: "https://vivasa.garychen.site",
+    label: "Built to Be Used",
+    detail: "Prioritizing clarity, reliability, and practical value over hype.",
   },
   {
-    name: "Unbloat",
-    role: "Lossless context firewall for AI coding agents",
-    href: "https://github.com/GaryChen21/unbloat",
+    label: "Community Minded",
+    detail: "Staying active in social, academic, and volunteer initiatives beyond the screen.",
   },
 ] as const;
 
@@ -88,7 +85,9 @@ export default function About() {
     };
   }, [updateLines]);
 
-  const revealInitial = prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 };
+  const revealInitial = prefersReducedMotion
+    ? { opacity: 1, y: 0 }
+    : { opacity: 0, y: 20 };
   const revealTransition = prefersReducedMotion
     ? { duration: 0 }
     : { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const };
@@ -135,7 +134,10 @@ export default function About() {
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.5, delay: 0.15 + idx * 0.1 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.5,
+                  delay: 0.15 + idx * 0.1,
+                }}
                 stroke="currentColor"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
@@ -147,7 +149,11 @@ export default function About() {
           {/* Profile Picture */}
           <motion.div
             ref={avatarRef}
-            initial={prefersReducedMotion ? { scale: 1, opacity: 1 } : { scale: 0.94, opacity: 0 }}
+            initial={
+              prefersReducedMotion
+                ? { scale: 1, opacity: 1 }
+                : { scale: 0.94, opacity: 0 }
+            }
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={revealTransition}
@@ -172,7 +178,10 @@ export default function About() {
             initial={prefersReducedMotion ? { opacity: 1 } : { x: 24, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ ...revealTransition, delay: prefersReducedMotion ? 0 : 0.2 }}
+            transition={{
+              ...revealTransition,
+              delay: prefersReducedMotion ? 0 : 0.2,
+            }}
             onAnimationComplete={updateLines}
             className="hidden lg:flex absolute top-4 -left-10 z-30"
           >
@@ -199,7 +208,10 @@ export default function About() {
             initial={prefersReducedMotion ? { opacity: 1 } : { x: -24, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ ...revealTransition, delay: prefersReducedMotion ? 0 : 0.3 }}
+            transition={{
+              ...revealTransition,
+              delay: prefersReducedMotion ? 0 : 0.3,
+            }}
             onAnimationComplete={updateLines}
             className="hidden lg:flex absolute bottom-4 -right-10 z-30"
           >
@@ -212,10 +224,10 @@ export default function About() {
               </div>
               <div className="flex flex-col">
                 <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
-                  Focus
+                  Exploring
                 </span>
                 <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                  AI &amp; Agent Tooling
+                  Artificial Intelligence
                 </span>
               </div>
             </div>
@@ -224,7 +236,7 @@ export default function About() {
 
         {/* Asymmetric Editorial 2-Column Composition */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column (7 cols): Grounded Bio + Direct Navigation */}
+          {/* Left Column (7 cols): Universal Bio + Direct Navigation */}
           <motion.div
             initial={revealInitial}
             whileInView={{ opacity: 1, y: 0 }}
@@ -242,15 +254,15 @@ export default function About() {
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug text-neutral-900 dark:text-neutral-100">
-                Computer Science student specializing in Cloud Technology, building practical AI tooling and browser-first software.
+                Computer Science student specializing in Cloud Technology, with a genuine passion for building AI projects across domains.
               </h3>
 
               <div className="space-y-4 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
                 <p>
-                  Most of my work sits where systems engineering meets applied AI. I prefer tools with clear constraints and measurable outcomes: a lossless context firewall that cuts redundant token replay in coding agents, a 14-agent social network observatory for testing feed algorithms, and offline co-op web games that run with zero backend.
+                  I genuinely enjoy working on AI projects in all forms, whether it is experimenting with language models, designing automated pipelines, building developer tools, or integrating AI into interactive applications. My background in Cloud Technology helps me think beyond quick prototypes toward software that is structured, dependable, and ready for real use.
                 </p>
                 <p>
-                  Outside coursework and personal builds, I take part in community and volunteer initiatives and enjoy turning rough technical concepts into working software people can open in a browser and test immediately.
+                  I learn fastest by building, testing ideas hands-on, and continuously refining how systems work under the hood. Beyond coding and coursework, I stay active in community and volunteer initiatives and enjoy collaborating with people who care about building useful technology.
                 </p>
               </div>
             </div>
@@ -273,18 +285,21 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right Column (5 cols): Structured Focus & Active Builds */}
+          {/* Right Column (5 cols): Universal Focus & Engineering Approach */}
           <motion.div
             initial={revealInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ ...revealTransition, delay: prefersReducedMotion ? 0 : 0.1 }}
+            transition={{
+              ...revealTransition,
+              delay: prefersReducedMotion ? 0 : 0.1,
+            }}
             className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800/90 p-7 sm:p-8 flex flex-col divide-y divide-neutral-200 dark:divide-neutral-800/80"
           >
             {/* Core Focus List */}
             <div className="pb-6">
               <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400 mb-4">
-                What I Build
+                Core Focus
               </h4>
               <ul className="space-y-4">
                 {FOCUS_AREAS.map((area) => (
@@ -300,33 +315,20 @@ export default function About() {
               </ul>
             </div>
 
-            {/* Live Shipped Work */}
+            {/* Engineering Approach */}
             <div className="py-6">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400 mb-3">
-                Recent Shipped Work
+              <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400 mb-4">
+                How I Work
               </h4>
-              <ul className="space-y-1">
-                {RECENT_BUILDS.map((item) => (
-                  <li key={item.name}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cursor-pointer group flex items-center justify-between gap-3 min-h-[44px] px-3 -mx-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
-                    >
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {item.name}
-                        </div>
-                        <div className="text-xs text-neutral-600 dark:text-neutral-400 truncate">
-                          {item.role}
-                        </div>
-                      </div>
-                      <TbArrowUpRight
-                        aria-hidden="true"
-                        className="w-4 h-4 shrink-0 text-neutral-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"
-                      />
-                    </a>
+              <ul className="space-y-3.5">
+                {PRINCIPLES.map((item) => (
+                  <li key={item.label} className="space-y-0.5">
+                    <div className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                      {item.label}
+                    </div>
+                    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                      {item.detail}
+                    </p>
                   </li>
                 ))}
               </ul>

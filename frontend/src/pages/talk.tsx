@@ -7,12 +7,12 @@ import ContactForm from "@/modules/contact/elements/contact-form";
 import Loading from "@/components/Loading";
 import {
   BRAND_NAME,
-  OWNER_ALIAS,
   CONTACT_EMAIL,
   SOCIAL_LINKS,
   whatsappUrl,
   mailtoUrl,
 } from "@/config/Identity";
+import InstagramConfig from "@/config/Instagram";
 import {
   TbBrandWhatsapp,
   TbBrandGmail,
@@ -193,7 +193,7 @@ export default function ContactPage() {
                           {
                             icon: TbBrandInstagram,
                             label: "Instagram",
-                            sub: `@${OWNER_ALIAS}`,
+                            sub: `@${InstagramConfig.username}`,
                             href: SOCIAL_LINKS.instagram,
                             color: "text-pink-500 dark:text-pink-400",
                             iconBg: "bg-pink-500/15 dark:bg-pink-500/20",
